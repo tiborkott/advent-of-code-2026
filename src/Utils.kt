@@ -19,3 +19,12 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
  * The cleaner shorthand for printing output.
  */
 fun Any?.println() = println(this)
+
+
+fun <T : Number> measure(part: () -> T): Pair<T, Long> {
+    val start = System.nanoTime()
+    val result = part()
+    val duration = (System.nanoTime() - start) / 1_000_000 // Convert to milliseconds
+
+    return Pair(result, duration)
+}
